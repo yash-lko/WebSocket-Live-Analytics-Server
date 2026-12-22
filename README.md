@@ -1,70 +1,99 @@
-# Getting Started with Create React App
+# Live Analytics Dashboard – WebSocket & React
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple real-time analytics dashboard built using React.js, Node.js, and WebSocket. The application demonstrates how live data can be streamed from a backend server to a React frontend without refreshing the page or repeatedly calling REST APIs.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Real-time analytics updates using WebSocket.
+- Live impressions and clicks counters.
+- Persistent client-server connection.
+- Automatic UI updates using React state.
+- Live activity feed showing incoming messages.
+- WebSocket connection status indicator.
+- Simulated analytics data generated every second.
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React.js
+- JavaScript (ES6+)
+- Node.js
+- WebSocket (`ws` package)
+- Vite
+- CSS3
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Project Structure
 
-### `npm test`
+```text
+live-analytics/
+├── src/
+│   ├── App.jsx
+│   ├── App.css
+│   └── main.jsx
+├── server.js
+├── package.json
+└── index.html
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Installation and Setup
 
-### `npm run build`
+### 1. Clone the repository
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+git clone YOUR_REPOSITORY_URL
+cd live-analytics
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 2. Install dependencies
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+npm install ws
+```
 
-### `npm run eject`
+### 3. Start the WebSocket server
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+node server.js
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The WebSocket server runs on:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+`ws://localhost:8080`
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 4. Start the React application
 
-## Learn More
+Open another terminal and run:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm run dev
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Open the local URL provided by Vite in your browser.
 
-### Code Splitting
+## How It Works
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+1. The Node.js server creates a WebSocket connection on port 8080.
+2. React connects to the WebSocket server.
+3. The backend generates simulated analytics data every second.
+4. Data is converted into JSON and sent to connected clients.
+5. React receives messages through the `onmessage` event.
+6. React state updates automatically, displaying the latest analytics without refreshing the page.
 
-### Analyzing the Bundle Size
+## Learning Objectives
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+This project demonstrates:
 
-### Making a Progressive Web App
+- WebSocket connection and communication.
+- Real-time data streaming.
+- Handling incoming JSON messages.
+- Updating React state dynamically.
+- Managing client connections.
+- Understanding frontend-backend communication.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Note
 
-### Advanced Configuration
+This project uses simulated analytics data for learning and demonstration purposes. It does not connect to actual advertising platforms or production analytics services.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Built to understand real-time data streaming with React and WebSocket.**
